@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="warm">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квас·Лаб — банка 9 л с гидрозатвором</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#140c07; --bg1:#1d1109; --sur:#251609; --sur2:#2f1d0e; --line:#4b2f16; --line2:#6b4423;
+  --cream:#f6e7c9; --dim:#cfae83; --mut:#9a7c58;
+  --amber:#ffb02e; --amber2:#e07b12; --blue:#4cc3ff; --green:#9fe870; --red:#ff5d47; --mag:#ff7ad9; --foam:#f3e3c2;
+  --nav-h:64px;
+}
+[data-theme="cold"]{
+  --bg0:#0c0f14; --bg1:#121722; --sur:#161d2a; --sur2:#1d2636; --line:#2e3d55; --line2:#41546f;
+  --cream:#e9eff7; --dim:#aebdd1; --mut:#7487a0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0); color:var(--cream);
+  font-family:'Manrope',system-ui,sans-serif; font-size:15px; line-height:1.55;
+  overflow-x:hidden; transition:background .5s;
+}
+body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+::selection{background:var(--amber); color:#241304}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg0)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--amber2),var(--line2)); border-radius:6px; border:2px solid var(--bg0)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber)}
+*{scrollbar-width:thin; scrollbar-color:var(--amber2) var(--bg0)}
+
+.glow{position:fixed; border-radius:50%; filter:blur(70px); z-index:-1; opacity:.5; pointer-events:none}
+.glow.a{width:56vw;height:56vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(224,123,18,.30),transparent 65%);animation:driftA 26s ease-in-out infinite alternate}
+.glow.b{width:46vw;height:46vw;right:-12vw;bottom:-14vw;background:radial-gradient(circle,rgba(76,195,255,.14),transparent 65%);animation:driftB 32s ease-in-out infinite alternate}
+.glow.c{width:30vw;height:30vw;right:16vw;top:-10vw;background:radial-gradient(circle,rgba(255,122,217,.10),transparent 65%);animation:driftA 40s ease-in-out infinite alternate-reverse}
+@keyframes driftA{to{transform:translate(9vw,7vh) scale(1.12)}}
+@keyframes driftB{to{transform:translate(-8vw,-6vh) scale(1.08)}}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:50; min-height:var(--nav-h);
+  display:flex; align-items:center; gap:18px; padding:10px 22px; flex-wrap:wrap;
+  background:color-mix(in srgb, var(--bg0) 82%, transparent); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:linear-gradient(90deg,var(--amber),transparent 40%,transparent 60%,var(--blue)); opacity:.5}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--cream)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-family:'Unbounded'; font-weight:900; font-size:17px; letter-spacing:.5px}
+.brand b i{color:var(--amber); font-style:normal}
+.brand small{display:block; font-size:10.5px; color:var(--mut); font-weight:600; letter-spacing:.4px; margin-top:-2px}
+.nav{display:flex; gap:4px; margin-left:8px}
+.nav a{color:var(--dim); text-decoration:none; font-weight:700; font-size:13px; padding:7px 12px; border-radius:9px; transition:.2s; white-space:nowrap}
+.nav a:hover{color:var(--cream); background:var(--sur2)}
+.nav a.on{color:#241304; background:var(--amber)}
+.status{display:flex; align-items:center; gap:8px; margin-left:auto; padding:6px 13px; border:1px solid var(--line2); border-radius:99px; background:var(--sur); font-size:12px; font-weight:700; color:var(--dim); white-space:nowrap}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--green); box-shadow:0 0 10px var(--green); animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.tb-actions{display:flex; gap:8px}
+button{font-family:inherit; cursor:pointer}
+.btn{border:1px solid var(--line2); background:var(--sur2); color:var(--cream); font-weight:700; font-size:13px;
+  padding:9px 15px; border-radius:11px; display:inline-flex; align-items:center; gap:8px; transition:.18s; white-space:nowrap}
+.btn:hover{transform:translateY(-1px); border-color:var(--amber); box-shadow:0 4px 18px rgba(255,176,46,.18)}
+.btn:active{transform:translateY(0)}
+.btn.pri{background:linear-gradient(135deg,var(--amber),var(--amber2)); color:#241304; border-color:transparent}
+.btn.pri:hover{box-shadow:0 6px 24px rgba(255,176,46,.4)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+#sndBtn .off{display:none}
+#sndBtn.muted .on{display:none}
+#sndBtn.muted .off{display:block}
+#sndBtn.muted{color:var(--mut)}
+
+/* ---------- layout ---------- */
+main{max-width:1440px; margin:0 auto; padding:calc(var(--nav-h) + 26px) 22px 40px}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+.hero{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:16px;
+  animation:rise .7s .05s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{font-family:'Unbounded'; font-weight:900; font-size:clamp(24px,3.4vw,42px); line-height:1.12; letter-spacing:-.5px}
+.hero h1 em{font-style:normal; color:var(--amber); text-shadow:0 0 34px rgba(255,176,46,.35)}
+.hero p{color:var(--dim); max-width:560px; margin-top:8px; font-size:14.5px}
+.chips{display:flex; gap:10px; flex-wrap:wrap}
+.chip{background:var(--sur); border:1px solid var(--line2); border-radius:13px; padding:9px 15px; min-width:104px}
+.chip b{display:block; font-family:'JetBrains Mono'; font-size:19px; font-weight:700; color:var(--amber)}
+.chip.g b{color:var(--green)} .chip.b b{color:var(--blue)}
+.chip span{font-size:10.5px; color:var(--mut); font-weight:700; letter-spacing:.6px; text-transform:uppercase}
+.warn{display:none; align-items:center; gap:10px; margin:0 0 14px; padding:10px 16px; border-radius:12px; font-weight:700; font-size:13.5px; border:1px solid; animation:rise .4s both}
+.warn.show{display:flex}
+.warn .wd{width:10px;height:10px;border-radius:50%;flex:none}
+.warn.red{border-color:var(--red); color:var(--red); background:rgba(255,93,71,.08)} .warn.red .wd{background:var(--red); box-shadow:0 0 10px var(--red)}
+.warn.amb{border-color:var(--amber); color:var(--amber); background:rgba(255,176,46,.07)} .warn.amb .wd{background:var(--amber)}
+.warn.blu{border-color:var(--blue); color:var(--blue); background:rgba(76,195,255,.07)} .warn.blu .wd{background:var(--blue)}
+.warn.mag{border-color:var(--mag); color:var(--mag); background:rgba(255,122,217,.07)} .warn.mag .wd{background:var(--mag)}
+.warn.grn{border-color:var(--green); color:var(--green); background:rgba(159,232,112,.07)} .warn.grn .wd{background:var(--green)}
+
+.stageGrid{display:grid; grid-template-columns:minmax(0,1fr) 350px; gap:18px; align-items:start}
+.stageWrap{background:var(--sur); border:1px solid var(--line); border-radius:20px; overflow:hidden; position:relative;
+  box-shadow:0 24px 70px rgba(0,0,0,.45); animation:rise .7s .12s cubic-bezier(.2,.8,.2,1) both}
+.stageScroll{overflow-x:auto}
+#scene{display:block; width:100%; height:auto}
+.stageHint{position:absolute; left:14px; bottom:12px; font-size:11px; color:var(--mut); font-weight:600; background:color-mix(in srgb,var(--bg0) 70%,transparent); padding:4px 10px; border-radius:8px; pointer-events:none}
+
+/* ---------- control panel ---------- */
+.panel{background:var(--sur); border:1px solid var(--line); border-radius:20px; padding:18px 18px 16px;
+  position:sticky; top:calc(var(--nav-h) + 16px); max-height:calc(100vh - var(--nav-h) - 32px); overflow-y:auto;
+  animation:rise .7s .2s cubic-bezier(.2,.8,.2,1) both}
+.pgroup{margin-bottom:16px; padding-bottom:14px; border-bottom:1px dashed var(--line)}
+.pgroup:last-of-type{border-bottom:none; margin-bottom:8px}
+.pg-title{font-size:10.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:var(--mut); display:flex; align-items:center; gap:8px; margin-bottom:11px}
+.pg-title::before{content:""; width:7px; height:7px; border-radius:2px; background:var(--amber); box-shadow:0 0 8px var(--amber)}
+.pg-title.b::before{background:var(--blue); box-shadow:0 0 8px var(--blue)}
+.pg-title.m::before{background:var(--mag); box-shadow:0 0 8px var(--mag)}
+.row{margin-bottom:12px}
+.row:last-child{margin-bottom:0}
+.row label{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700; color:var(--dim); margin-bottom:5px}
+.row output{font-family:'JetBrains Mono'; font-size:13px; font-weight:700; color:var(--amber)}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:26px; background:transparent; cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:4px; background:linear-gradient(90deg,var(--amber2),var(--line2))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--cream); border:3px solid var(--amber); margin-top:-6px; transition:.15s; box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2); box-shadow:0 0 14px rgba(255,176,46,.6)}
+input[type=range]::-moz-range-track{height:6px; border-radius:4px; background:linear-gradient(90deg,var(--amber2),var(--line2))}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--cream);border:3px solid var(--amber)}
+.seg{display:flex; gap:6px}
+.seg button{flex:1; padding:8px 6px; font-size:12px; font-weight:800; border-radius:10px; border:1px solid var(--line2); background:var(--sur2); color:var(--dim); transition:.15s}
+.seg button:hover{border-color:var(--amber); color:var(--cream)}
+.seg button.on{background:linear-gradient(135deg,var(--amber),var(--amber2)); color:#241304; border-color:transparent; box-shadow:0 3px 14px rgba(255,176,46,.3)}
+.timeRow{display:flex; gap:8px; align-items:center; margin-top:6px}
+.timeRow .btn{padding:8px 12px}
+select{background:var(--sur2); color:var(--cream); border:1px solid var(--line2); border-radius:10px; padding:8px 10px; font-family:'JetBrains Mono'; font-size:12px; font-weight:700; cursor:pointer; flex:1}
+.swRow{display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:13px; font-weight:700; color:var(--dim)}
+.sw{position:relative; width:42px; height:23px; flex:none}
+.sw input{position:absolute; opacity:0; width:100%; height:100%; cursor:pointer; z-index:2; margin:0}
+.sw i{position:absolute; inset:0; border-radius:99px; background:var(--sur2); border:1px solid var(--line2); transition:.2s}
+.sw i::after{content:""; position:absolute; left:3px; top:3px; width:15px; height:15px; border-radius:50%; background:var(--mut); transition:.2s}
+.sw input:checked + i{background:rgba(159,232,112,.2); border-color:var(--green)}
+.sw input:checked + i::after{left:22px; background:var(--green); box-shadow:0 0 10px var(--green)}
+.colRow{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.colRow span{font-size:13px; font-weight:700; color:var(--dim)}
+input[type=color]{width:56px; height:32px; border:2px solid var(--line2); border-radius:9px; background:var(--sur2); cursor:pointer; padding:2px}
+input[type=color]:hover{border-color:var(--amber)}
+.pActions{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pActions .btn{justify-content:center; font-size:12.5px; padding:9px 8px}
+
+/* ---------- sections ---------- */
+.secHead{margin:52px 0 18px}
+.kicker{font-size:11px; font-weight:800; letter-spacing:2.4px; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px}
+.kicker::after{content:""; height:1px; width:70px; background:linear-gradient(90deg,var(--amber),transparent)}
+.secHead h2{font-family:'Unbounded'; font-weight:700; font-size:clamp(19px,2.4vw,28px); margin-top:6px}
+.secHead p{color:var(--mut); font-size:13.5px; margin-top:4px}
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1; transform:none}
+@keyframes rise{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+.card{background:var(--sur); border:1px solid var(--line); border-radius:18px; padding:18px; position:relative; overflow:hidden; transition:.25s}
+.card:hover{transform:translateY(-3px); border-color:var(--line2); box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.card::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--c,#ffb02e); opacity:.9}
+.card .ico{width:38px;height:38px;border-radius:11px; display:grid; place-items:center; margin-bottom:12px; background:color-mix(in srgb,var(--c) 16%, transparent); border:1px solid color-mix(in srgb,var(--c) 40%, transparent)}
+.card .ico svg{width:20px;height:20px; stroke:var(--c); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.card h3{font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:var(--mut); margin-bottom:10px}
+.crow{display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:13px; color:var(--dim)}
+.crow:last-child{border-bottom:none}
+.crow b{font-family:'JetBrains Mono'; font-size:15px; color:var(--cream); white-space:nowrap}
+.crow small{display:block; font-size:10.5px; color:var(--mut); font-weight:600}
+.big{font-family:'JetBrains Mono'; font-size:30px; font-weight:700; color:var(--c); line-height:1.1; margin:2px 0 8px; text-shadow:0 0 24px color-mix(in srgb,var(--c) 40%, transparent)}
+.card .note{font-size:11.5px; color:var(--mut); margin-top:8px; line-height:1.45}
+
+.chartBox{background:var(--sur); border:1px solid var(--line); border-radius:20px; padding:18px 14px 8px; overflow-x:auto}
+.legend{display:flex; gap:14px; flex-wrap:wrap; padding:0 8px 10px; font-size:12px; font-weight:700; color:var(--dim)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:22px; height:0; border-top:3px solid; border-radius:2px}
+.legend i.d1{border-top-style:dashed} .legend i.d2{border-top-style:dotted}
+#chartSvg{display:block; width:100%; min-width:680px; height:auto; touch-action:none; cursor:crosshair}
+.chartTip{font-size:11.5px; color:var(--mut); padding:6px 8px 8px; font-weight:600}
+
+.pipeBox{background:var(--sur); border:1px solid var(--line); border-radius:20px; padding:16px 10px 6px; overflow-x:auto}
+#pipeSvg{display:block; width:100%; min-width:760px; height:auto}
+.node{cursor:pointer}
+.node circle.core{fill:var(--sur2); stroke:var(--line2); stroke-width:2; transition:.2s}
+.node:hover circle.core{stroke:var(--amber)}
+.node .ring{fill:none; stroke:var(--amber); stroke-width:2; opacity:0}
+.node.active circle.core{stroke:var(--amber); stroke-width:3; filter:drop-shadow(0 0 10px rgba(255,176,46,.5))}
+.node.active .ring{opacity:.45; animation:ringP 1.8s infinite}
+@keyframes ringP{50%{opacity:.12; stroke-width:5}}
+.node .ic{stroke:var(--dim); stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; transition:.2s}
+.node.active .ic{stroke:var(--amber)}
+.node text{fill:var(--dim); font-size:12.5px; font-weight:700; font-family:'Manrope'}
+.node.active text{fill:var(--cream)}
+.node .num{fill:var(--mut); font-size:10px; font-family:'JetBrains Mono'; font-weight:700}
+.flow{stroke:var(--line2); stroke-width:2; fill:none; stroke-dasharray:7 7; animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.stepDetail{margin-top:14px; background:var(--sur); border:1px solid var(--line); border-left:4px solid var(--amber); border-radius:16px; padding:18px 20px; display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap}
+.stepDetail h4{font-family:'Unbounded'; font-size:16px; font-weight:700; color:var(--amber); margin-bottom:6px}
+.stepDetail p{color:var(--dim); font-size:14px; max-width:640px}
+.stepMeta{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+.stepMeta span{font-family:'JetBrains Mono'; font-size:11.5px; font-weight:700; color:var(--blue); border:1px solid var(--line2); background:var(--sur2); padding:6px 11px; border-radius:9px; white-space:nowrap}
+
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:var(--mut); font-size:12.5px}
+footer b{color:var(--dim)}
+kbd{font-family:'JetBrains Mono'; background:var(--sur2); border:1px solid var(--line2); border-radius:6px; padding:1px 7px; font-size:11px; color:var(--amber)}
+
+#toasts{position:fixed; left:18px; bottom:18px; z-index:80; display:flex; flex-direction:column; gap:8px}
+.toast{display:flex; align-items:center; gap:10px; background:var(--sur2); border:1px solid var(--line2); color:var(--cream); font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; box-shadow:0 10px 34px rgba(0,0,0,.5); animation:toastIn .3s cubic-bezier(.2,.8,.2,1); max-width:340px}
+.toast i{width:9px;height:9px;border-radius:50%;flex:none}
+.toast.ok i{background:var(--green); box-shadow:0 0 8px var(--green)}
+.toast.err i{background:var(--red); box-shadow:0 0 8px var(--red)}
+.toast.inf i{background:var(--blue); box-shadow:0 0 8px var(--blue)}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0; transform:translateY(12px)}}
+@keyframes toastOut{to{opacity:0; transform:translateY(10px)}}
+
+@media (max-width:1080px){ .stageGrid{grid-template-columns:1fr} .panel{position:static; max-height:none} }
+@media (max-width:760px){
+  :root{--nav-h:104px}
+  .topbar{gap:10px; padding:10px 14px}
+  .nav{order:5; width:100%; overflow-x:auto; margin-left:0; padding-bottom:2px}
+  .status{margin-left:auto}
+  .brand small{display:none}
+  main{padding-left:14px; padding-right:14px}
+  #scene{min-width:720px}
+  .tb-actions .btn span{display:none}
+  .stepMeta{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .glow,.flow,.status .dot,.node.active .ring{animation:none !important}
+  .reveal{transition:none; opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+
+<header class="topbar">
+  <a class="brand" href="#stage">
+    <svg viewBox="0 0 40 40"><path d="M12 8 h16 v3 q6 2 6 8 v14 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 V19 q0 -6 6 -8 Z" fill="none" stroke="#ffb02e" stroke-width="2.4"/><path d="M8 24 h24" stroke="#e07b12" stroke-width="2"/><path d="M20 8 V4 a3 3 0 0 1 6 0 v2" fill="none" stroke="#4cc3ff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="29" r="1.6" fill="#ffb02e"/><circle cx="24" cy="27" r="1.2" fill="#ffb02e"/></svg>
+    <span><b>КВАС<i>·</i>ЛАБ</b><small>банка 9 л · гидрозатвор · широкое горло</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#stage" class="on">Сцена</a><a href="#recipe">Рецепт</a><a href="#curves">Кривые</a><a href="#process">Процесс</a>
+  </nav>
+  <div class="status"><span class="dot" id="statusDot"></span><span id="statusTxt">Активное брожение</span></div>
+  <div class="tb-actions">
+    <button class="btn" id="sndBtn" aria-pressed="true" title="Звук бульканья">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+      <span>Звук</span>
+    </button>
+    <button class="btn pri" id="svgBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg><span>SVG ↓</span></button>
+  </div>
+</header>
+
+<main>
+<!-- ==================== STAGE ==================== -->
+<section id="stage">
+  <div class="hero">
+    <div>
+      <h1>Огромная банка —<br><em>серьёзный квас</em></h1>
+      <p>9 литров, горловина шириной почти с ладонь, гидрозатвор S-типа. Крути параметры справа — сцена, пузырьки и расчёт партии обновляются мгновенно.</p>
+    </div>
+    <div class="chips">
+      <div class="chip"><b id="heroT">4,0 ч</b><span>время</span></div>
+      <div class="chip g"><b id="heroA">0,3 %</b><span>спирт ≈</span></div>
+      <div class="chip b"><b id="heroS">сладкий</b><span>профиль</span></div>
+    </div>
+  </div>
+  <div class="warn" id="warnBox"><span class="wd"></span><span id="warnTxt"></span></div>
+
+  <div class="stageGrid">
+    <div class="stageWrap">
+      <div class="stageScroll">
+      <!-- ============ THE SCENE ============ -->
+      <svg id="scene" viewBox="0 0 1000 800" role="img" aria-label="Бродильная банка 9 литров с гидрозатвором" style="font-family:'Manrope',system-ui,sans-serif">
+        <defs>
+          <radialGradient id="bgGrad" cx="40%" cy="34%" r="80%">
+            <stop id="bgS1" offset="0" stop-color="#3a2110"/><stop id="bgS2" offset="1" stop-color="#140c07"/>
+          </radialGradient>
+          <radialGradient id="haloGrad"><stop id="haloS" offset="0" stop-color="#ff9a2e" stop-opacity=".26"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
+          <linearGradient id="woodGrad" x1="0" y1="692" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+            <stop id="wd1" offset="0" stop-color="#6a4423"/><stop id="wd2" offset="1" stop-color="#38220f"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".09"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity=".07"/>
+          </linearGradient>
+          <linearGradient id="liquidGrad" x1="0" y1="362" x2="0" y2="682" gradientUnits="userSpaceOnUse">
+            <stop id="lq1" offset="0" stop-color="#d98324"/><stop id="lq2" offset=".45" stop-color="#b45a17"/><stop id="lq3" offset="1" stop-color="#6e3410"/>
+          </linearGradient>
+          <linearGradient id="foamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8ecd2"/><stop offset="1" stop-color="#e2c99c"/>
+          </linearGradient>
+          <linearGradient id="waterGrad" x1="0" y1="140" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2f9fe0"/>
+          </linearGradient>
+          <clipPath id="jarInner"><path d="M288 226 L288 252 C252 254 228 272 228 302 L228 662 Q228 682 250 682 L550 682 Q572 682 572 662 L572 302 C572 272 548 254 512 252 L512 226 Z"/></clipPath>
+          <clipPath id="petClip"><path d="M-26 0 L-26 -96 Q-26 -112 -14 -118 L-14 -128 Q-14 -133 -9 -133 L9 -133 Q14 -133 14 -128 L14 -118 Q26 -112 26 -96 L26 0 Z"/></clipPath>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/></filter>
+        </defs>
+
+        <rect width="1000" height="800" fill="url(#bgGrad)"/>
+        <rect width="1000" height="800" filter="url(#grain)"/>
+        <ellipse cx="400" cy="420" rx="345" ry="300" fill="url(#haloGrad)"/>
+        <line x1="60" y1="170" x2="940" y2="170" stroke="#6b4423" stroke-opacity=".18" stroke-width="2"/>
+
+        <!-- table -->
+        <rect x="0" y="692" width="1000" height="108" fill="url(#woodGrad)"/>
+        <line x1="0" y1="692" x2="1000" y2="692" stroke="#8a5a2e" stroke-width="2" stroke-opacity=".6"/>
+        <line x1="250" y1="694" x2="250" y2="800" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+        <line x1="560" y1="694" x2="560" y2="800" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+        <line x1="830" y1="694" x2="830" y2="800" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+        <ellipse cx="400" cy="695" rx="192" ry="12" fill="#000" opacity=".35"/>
+
+        <!-- props -->
+        <g id="propBread" transform="translate(115,690)">
+          <ellipse cx="0" cy="2" rx="42" ry="6" fill="#000" opacity=".3"/>
+          <path d="M-34 0 L-34 -30 Q-34 -46 -18 -46 L18 -46 Q34 -46 34 -30 L34 0 Z" fill="#6b3a16" stroke="#3f2008" stroke-width="2"/>
+          <rect x="-26" y="-38" width="52" height="30" rx="6" fill="#8a4d1e" opacity=".85"/>
+          <rect x="42" y="-11" width="26" height="10" rx="3" fill="#a3652a" stroke="#5a2f0c" transform="rotate(-8 55 -6)"/>
+          <rect x="52" y="-20" width="24" height="9" rx="3" fill="#96581f" stroke="#5a2f0c" transform="rotate(6 64 -15)"/>
+        </g>
+        <g id="propMalt" transform="translate(185,690)" opacity=".35">
+          <ellipse cx="0" cy="2" rx="28" ry="5" fill="#000" opacity=".3"/>
+          <path d="M-18 -8 Q0 -27 18 -8 Z" fill="#7a4a1f"/>
+          <ellipse cx="0" cy="-6" rx="24" ry="9" fill="#2a1a0e" stroke="#5a3a1e" stroke-width="2"/>
+          <circle cx="-7" cy="-13" r="1.4" fill="#c98a3e"/><circle cx="4" cy="-16" r="1.2" fill="#c98a3e"/><circle cx="10" cy="-11" r="1.3" fill="#a3652a"/>
+        </g>
+
+        <!-- jar glass back -->
+        <path d="M280 226 L280 250 C244 250 220 268 220 300 L220 664 Q220 690 246 690 L554 690 Q580 690 580 664 L580 300 C580 268 556 250 520 250 L520 226 Z" fill="url(#glassGrad)"/>
+
+        <!-- jar contents -->
+        <g clip-path="url(#jarInner)">
+          <rect id="liquidRect" x="228" y="362" width="344" height="320" fill="url(#liquidGrad)" opacity=".96"/>
+          <rect id="hazeRect" x="228" y="362" width="344" height="320" fill="#e9cf9f" opacity=".28"/>
+          <path id="sedPath" d="M228 682 V674 Q400 668 572 674 V682 Z" fill="#3b2410"/>
+          <g id="bubG"></g>
+          <g id="ruskG">
+            <rect id="r1" x="-13" y="-8" width="26" height="16" rx="4" fill="#7a4416" stroke="#4a2408" stroke-width="1.5"/>
+            <rect id="r2" x="-11" y="-7" width="22" height="14" rx="4" fill="#8a4d1e" stroke="#4a2408" stroke-width="1.5"/>
+            <rect id="r3" x="-12" y="-7" width="24" height="15" rx="4" fill="#6b3a16" stroke="#4a2408" stroke-width="1.5"/>
+          </g>
+          <path id="wavePath" d="" fill="#d98324" opacity=".9"/>
+          <path id="foamPath" d="" fill="url(#foamGrad)" stroke="#d9bf93" stroke-width="1"/>
+          <g id="foamDots"></g>
+          <g id="hazG"></g>
+        </g>
+        <text x="400" y="620" text-anchor="middle" font-family="'Unbounded',system-ui" font-weight="900" font-size="46" fill="#ffffff" opacity=".07">9 Л</text>
+
+        <!-- glass outline & highlights -->
+        <path d="M280 226 L280 250 C244 250 220 268 220 300 L220 664 Q220 690 246 690 L554 690 Q580 690 580 664 L580 300 C580 268 556 250 520 250 L520 226" fill="none" stroke="#cfe6ff" stroke-opacity=".45" stroke-width="3"/>
+        <path d="M288 252 C252 254 228 272 228 302 L228 662 Q228 682 250 682 L550 682 Q572 682 572 662 L572 302 C572 272 548 254 512 252" fill="none" stroke="#cfe6ff" stroke-opacity=".14" stroke-width="1.5"/>
+        <rect x="238" y="320" width="14" height="330" rx="7" fill="#ffffff" opacity=".10"/>
+        <rect x="546" y="330" width="7" height="300" rx="3.5" fill="#ffffff" opacity=".06"/>
+        <rect x="272" y="208" width="256" height="18" rx="8" fill="url(#glassGrad)" stroke="#cfe6ff" stroke-opacity=".5" stroke-width="2.5"/>
+
+        <!-- ruler -->
+        <g id="rulerG"></g>
+
+        <!-- lid -->
+        <ellipse id="lidWarn" cx="400" cy="214" rx="145" ry="17" fill="#ff5d47" opacity="0"/>
+        <path d="M262 216 Q400 176 538 216 L538 228 Q400 190 262 228 Z" fill="#cf4f2e" stroke="#7e2c14" stroke-width="2"/>
+        <path d="M262 222 Q400 186 538 222 L538 228 Q400 190 262 228 Z" fill="#000" opacity=".18"/>
+        <ellipse cx="400" cy="197" rx="15" ry="6" fill="#3a2a1c" stroke="#1f150c" stroke-width="2"/>
+
+        <!-- airlock -->
+        <path id="alPath" d="M400 196 L400 148 A22 22 0 0 1 444 148 L444 176 A22 22 0 0 0 488 176 L488 104" fill="none" stroke="#cfe6ff" stroke-opacity=".38" stroke-width="18" stroke-linecap="round"/>
+        <path d="M400 196 L400 148 A22 22 0 0 1 444 148 L444 176 A22 22 0 0 0 488 176 L488 104" fill="none" stroke="#0f0a07" stroke-opacity=".3" stroke-width="12" stroke-linecap="round"/>
+        <path id="alWater" d="M444 157 L444 176 A22 22 0 0 0 488 176 L488 157" fill="none" stroke="url(#waterGrad)" stroke-width="11" stroke-linecap="butt" opacity=".95"/>
+        <line x1="395.5" y1="152" x2="395.5" y2="190" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+        <line x1="483.5" y1="112" x2="483.5" y2="168" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+        <circle id="alBub" cx="400" cy="196" r="4.5" fill="#eaf7ff" opacity="0"/>
+        <path d="M468 104 A20 20 0 0 1 508 104 L508 108 Q488 100 468 108 Z" fill="#ffb02e" stroke="#7e4a10" stroke-width="2"/>
+        <circle cx="480" cy="97" r="1.6" fill="#241304"/><circle cx="488" cy="94" r="1.6" fill="#241304"/><circle cx="496" cy="97" r="1.6" fill="#241304"/>
+        <circle id="alPop" cx="488" cy="97" r="6" fill="none" stroke="#bfe9ff" stroke-width="2" opacity="0"/>
+        <text id="blubTxt" x="510" y="86" font-size="13" font-weight="800" fill="#ffb02e" opacity="0">бульк!</text>
+
+        <!-- tag -->
+        <path d="M283 242 Q244 262 214 300" fill="none" stroke="#d9c9a8" stroke-width="1.5"/>
+        <g transform="rotate(-7 212 300)">
+          <rect x="160" y="298" width="100" height="58" rx="7" fill="#f2e3c4" stroke="#b89a6e" stroke-width="1.5"/>
+          <circle cx="172" cy="308" r="3" fill="#140c07"/>
+          <text x="212" y="322" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3a2410">ПАРТИЯ №1</text>
+          <text id="tagMode" x="212" y="337" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b4423">хлебный · сухие</text>
+          <text id="tagMeta" x="212" y="350" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#8a6a42">14.12 · 22 °C</text>
+        </g>
+
+        <!-- PET bottles -->
+        <g id="b1t" transform="translate(700,690)">
+          <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".3"/>
+          <path d="M-26 0 L-26 -96 Q-26 -112 -14 -118 L-14 -128 Q-14 -133 -9 -133 L9 -133 Q14 -133 14 -128 L14 -118 Q26 -112 26 -96 L26 0 Z" fill="#ffffff" fill-opacity=".05" stroke="#cfe6ff" stroke-opacity=".5" stroke-width="2"/>
+          <g clip-path="url(#petClip)"><rect id="bF1" x="-26" y="-4" width="52" height="4" fill="#c1651f" opacity=".9"/><g id="bB1"></g></g>
+          <line x1="-24" y1="-30" x2="24" y2="-30" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <line x1="-24" y1="-84" x2="24" y2="-84" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <rect x="-22" y="-72" width="44" height="26" rx="3" fill="#f2e3c4" opacity=".95"/>
+          <text x="0" y="-56" text-anchor="middle" font-size="9" font-weight="800" fill="#3a2410">КВАС</text>
+          <text id="bD1" x="0" y="-46" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#8a6a42">14.12</text>
+          <rect x="-11" y="-143" width="22" height="12" rx="3" fill="#ffb02e" stroke="#7e4a10" stroke-width="1.5"/>
+          <text id="bW1" x="0" y="-152" text-anchor="middle" font-size="9" font-weight="800" fill="#4cc3ff" opacity="0">в холод ❄</text>
+        </g>
+        <g id="b2t" transform="translate(768,690)">
+          <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".3"/>
+          <path d="M-26 0 L-26 -96 Q-26 -112 -14 -118 L-14 -128 Q-14 -133 -9 -133 L9 -133 Q14 -133 14 -128 L14 -118 Q26 -112 26 -96 L26 0 Z" fill="#ffffff" fill-opacity=".05" stroke="#cfe6ff" stroke-opacity=".5" stroke-width="2"/>
+          <g clip-path="url(#petClip)"><rect id="bF2" x="-26" y="-4" width="52" height="4" fill="#c1651f" opacity=".9"/><g id="bB2"></g></g>
+          <line x1="-24" y1="-30" x2="24" y2="-30" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <line x1="-24" y1="-84" x2="24" y2="-84" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <rect x="-22" y="-72" width="44" height="26" rx="3" fill="#f2e3c4" opacity=".95"/>
+          <text x="0" y="-56" text-anchor="middle" font-size="9" font-weight="800" fill="#3a2410">КВАС</text>
+          <text id="bD2" x="0" y="-46" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#8a6a42">14.12</text>
+          <rect x="-11" y="-143" width="22" height="12" rx="3" fill="#ffb02e" stroke="#7e4a10" stroke-width="1.5"/>
+          <text id="bW2" x="0" y="-152" text-anchor="middle" font-size="9" font-weight="800" fill="#4cc3ff" opacity="0">в холод ❄</text>
+        </g>
+        <text id="botN" x="734" y="714" text-anchor="middle" font-size="11" font-weight="700" fill="#cfae83">ПЭТ × 5 · 1,5 л</text>
+
+        <!-- chips -->
+        <g>
+          <rect x="40" y="36" width="152" height="52" rx="12" fill="#1c1008" fill-opacity=".9" stroke="#6b4423"/>
+          <g id="sTmpIco" fill="#9fe870"><rect x="59" y="46" width="6" height="24" rx="3"/><circle cx="62" cy="74" r="6"/></g>
+          <text id="sTmp" x="84" y="64" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="700" fill="#9fe870">22 °C</text>
+          <text x="84" y="79" font-size="10" font-weight="700" fill="#9a7c58">в помещении</text>
+          <rect x="40" y="96" width="152" height="40" rx="12" fill="#1c1008" fill-opacity=".9" stroke="#6b4423"/>
+          <circle cx="60" cy="120" r="5" fill="none" stroke="#4cc3ff" stroke-width="2"/><circle cx="66" cy="110" r="2.5" fill="none" stroke="#4cc3ff" stroke-width="1.5"/>
+          <text id="sCo2" x="84" y="121" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="700" fill="#4cc3ff">бульк / 2,6 с</text>
+          <rect x="812" y="36" width="148" height="56" rx="12" fill="#1c1008" fill-opacity=".9" stroke="#6b4423"/>
+          <text id="sTime" x="826" y="62" font-family="'JetBrains Mono',monospace" font-size="20" font-weight="700" fill="#f6e7c9">t = 4,0 ч</text>
+          <text id="sPhase" x="826" y="80" font-size="10.5" font-weight="700" fill="#cfae83">Активное брожение</text>
+        </g>
+
+        <!-- callouts -->
+        <g id="coG">
+          <g><polyline points="490,162 566,119 612,119" fill="none" stroke="#8a6a42" stroke-width="1.5"/><circle cx="490" cy="162" r="3" fill="#ffb02e"/>
+            <rect x="612" y="96" width="212" height="46" rx="10" fill="#1c1008" fill-opacity=".92" stroke="#6b4423"/>
+            <text x="626" y="115" font-size="12.5" font-weight="800" fill="#f6e7c9">Гидрозатвор S-типа</text>
+            <text x="626" y="132" font-size="11" fill="#cfae83">вода в колене не пускает воздух</text></g>
+          <g><polyline points="330,206 252,173 238,173" fill="none" stroke="#8a6a42" stroke-width="1.5"/><circle cx="330" cy="206" r="3" fill="#ffb02e"/>
+            <rect x="40" y="150" width="198" height="46" rx="10" fill="#1c1008" fill-opacity=".92" stroke="#6b4423"/>
+            <text x="54" y="169" font-size="12.5" font-weight="800" fill="#f6e7c9">Крышка + втулка</text>
+            <text x="54" y="186" font-size="11" fill="#cfae83">силикон, отверстие под трубку</text></g>
+          <g><polyline points="518,238 570,199 612,199" fill="none" stroke="#8a6a42" stroke-width="1.5"/><circle cx="518" cy="238" r="3" fill="#ffb02e"/>
+            <rect x="612" y="176" width="212" height="46" rx="10" fill="#1c1008" fill-opacity=".92" stroke="#6b4423"/>
+            <text x="626" y="195" font-size="12.5" font-weight="800" fill="#f6e7c9">Горловина — как у банки</text>
+            <text x="626" y="212" font-size="11" fill="#cfae83">Ø ≈ 16 см: рука и половник пролезут</text></g>
+          <g><polyline id="c4l" points="230,388 204,403 238,403" fill="none" stroke="#8a6a42" stroke-width="1.5"/><circle id="c4d" cx="230" cy="388" r="3" fill="#ffb02e"/>
+            <rect x="40" y="372" width="198" height="62" rx="10" fill="#1c1008" fill-opacity=".92" stroke="#6b4423"/>
+            <text x="54" y="391" font-size="12.5" font-weight="800" fill="#f6e7c9">Сусло</text>
+            <text id="c4s1" x="54" y="408" font-size="11" fill="#cfae83">7,0 л · сахар 350 г</text>
+            <text id="c4s2" x="54" y="423" font-size="11" fill="#cfae83">запас воздуха 2,0 л</text></g>
+          <g><polyline id="c5l" points="566,330 588,323 612,323" fill="none" stroke="#8a6a42" stroke-width="1.5"/><circle id="c5d" cx="566" cy="330" r="3" fill="#ffb02e"/>
+            <rect x="612" y="300" width="212" height="46" rx="10" fill="#1c1008" fill-opacity=".92" stroke="#6b4423"/>
+            <text x="626" y="319" font-size="12.5" font-weight="800" fill="#f6e7c9">Пена — краузен</text>
+            <text id="c5s" x="626" y="336" font-size="11" fill="#cfae83">сейчас 61% · пик ≈ 11 ч</text></g>
+          <g><polyline points="300,676 170,493 238,493" fill="none" stroke="#8a6a42" stroke-width="1.5"/><circle cx="300" cy="676" r="3" fill="#ffb02e"/>
+            <rect x="40" y="470" width="198" height="46" rx="10" fill="#1c1008" fill-opacity=".92" stroke="#6b4423"/>
+            <text x="54" y="489" font-size="12.5" font-weight="800" fill="#f6e7c9">Гуща на дне</text>
+            <text id="c6s" x="54" y="506" font-size="11" fill="#cfae83">≈ 105 мл — на партию №2</text></g>
+        </g>
+      </svg>
+      </div>
+      <div class="stageHint">живая модель · тяни ползунки — всё пересчитывается</div>
+    </div>
+
+    <!-- ============ PANEL ============ -->
+    <aside class="panel" aria-label="Параметры партии">
+      <div class="pgroup">
+        <div class="pg-title">Партия</div>
+        <div class="row"><label>Рабочий объём <output id="volVal">7,0 л</output></label>
+          <input type="range" id="volIn" min="3" max="8.5" step="0.1" value="7"></div>
+        <div class="row"><label>Сахар в сусло <output id="sugVal">50 г/л</output></label>
+          <input type="range" id="sugIn" min="20" max="90" step="1" value="50"></div>
+        <div class="row"><label>Основа</label>
+          <div class="seg" id="baseSeg"><button data-v="bread" class="on">🍞 Сухари</button><button data-v="malt">🌾 Солод</button></div></div>
+        <div class="row"><label>Дрожжи</label>
+          <div class="seg" id="yeastSeg"><button data-v="dry" class="on">Сухие</button><button data-v="press">Пресс.</button><button data-v="slurry">Гуща</button></div></div>
+      </div>
+      <div class="pgroup">
+        <div class="pg-title b">Брожение</div>
+        <div class="row"><label>Температура <output id="tmpVal">22 °C</output></label>
+          <input type="range" id="tmpIn" min="16" max="30" step="0.5" value="22"></div>
+        <div class="row"><label>Время партии <output id="timVal">4,0 ч</output></label>
+          <input type="range" id="timIn" min="0" max="96" step="0.5" value="4">
+          <div class="timeRow">
+            <button class="btn" id="playBtn"><span id="playIco">⏸</span> <span id="playLbl">Пауза</span></button>
+            <select id="spdIn" aria-label="Скорость времени">
+              <option value="0.5">0,5 ч/с</option><option value="1" selected>1 ч/с</option>
+              <option value="2">2 ч/с</option><option value="8">8 ч/с</option>
+            </select>
+          </div></div>
+      </div>
+      <div class="pgroup">
+        <div class="pg-title m">Сцена</div>
+        <div class="row"><label>Пузырьки CO₂ <output id="denVal">65</output></label>
+          <input type="range" id="denIn" min="0" max="100" step="1" value="65"></div>
+        <div class="row colRow"><span>Оттенок кваса</span><input type="color" id="colIn" value="#b45a17"></div>
+        <div class="swRow"><span>Выноски и подписи</span><label class="sw"><input type="checkbox" id="swLabels" checked><i></i></label></div>
+        <div class="swRow"><span>Шкала литров</span><label class="sw"><input type="checkbox" id="swRuler" checked><i></i></label></div>
+        <div class="swRow"><span>Пена (краузен)</span><label class="sw"><input type="checkbox" id="swFoam" checked><i></i></label></div>
+        <div class="swRow"><span>Холодный погреб</span><label class="sw"><input type="checkbox" id="swTheme"><i></i></label></div>
+      </div>
+      <div class="pActions">
+        <button class="btn" id="resetBtn">↺ Сброс</button>
+        <button class="btn" id="randBtn">🎲 Случайно</button>
+        <button class="btn" id="pngBtn">PNG ↓</button>
+        <button class="btn" id="copyBtn">⧉ Копировать SVG</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== RECIPE ==================== -->
+<section id="recipe" class="reveal">
+  <div class="secHead"><div class="kicker">Расчёт партии</div><h2>Что класть и что получится</h2><p>Все граммы пересчитываются под твой объём, сахар и дрожжи — прямо сейчас.</p></div>
+  <div class="cards">
+    <div class="card" style="--c:#ffb02e">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 10h20M8 6q1-2 0-4M13 6q1-2 0-4"/></svg></div>
+      <h3>Сусло</h3>
+      <div class="crow"><span id="rBaseL">Сухари ржаные<small id="rBaseS">≈ 20 шт</small></span><b id="rBaseV">490 г</b></div>
+      <div class="crow"><span>Вода кипячёная</span><b id="rWaterV">7,0 л</b></div>
+      <div class="crow"><span>Сахар<small id="rSugarS">≈ 14 ст. л.</small></span><b id="rSugarV">350 г</b></div>
+    </div>
+    <div class="card" style="--c:#ff7ad9">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><circle cx="12" cy="16" r="1.4"/><circle cx="9.5" cy="18.5" r="1"/></svg></div>
+      <h3>Дрожжи</h3>
+      <div class="big" id="rYeastV">4,2 г</div>
+      <div class="crow"><span id="rYeastN">Сухие хлебопекарные</span></div>
+      <div class="note" id="rYeastS">Рассыпать по поверхности при 25–28 °C, размешать через 5 минут. Первые пузыри — за 1,5–2 ч.</div>
+    </div>
+    <div class="card" style="--c:#4cc3ff">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 2h6v4q4 2 4 7v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7q0-5 4-7zM9 2v4M5 14h14"/></svg></div>
+      <h3>Праймер на газацию</h3>
+      <div class="big" id="rPrimeV">56 г</div>
+      <div class="crow"><span>Сахара · 8 г/л<small id="rPrimeS">≈ 11 ч. л. · сиропом</small></span></div>
+      <div class="crow"><span>Бутылок ПЭТ 1,5 л</span><b id="rPrimeB">5 шт</b></div>
+    </div>
+    <div class="card" style="--c:#9fe870">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.6"/></svg></div>
+      <h3>Прогноз</h3>
+      <div class="big" id="pAbv">3,4 %</div>
+      <div class="crow"><span>Профиль сейчас</span><b id="pSweet">сладкий</b></div>
+      <div class="crow"><span>Готово к дегустации</span><b id="pReady">17.12</b></div>
+      <div class="crow"><span>Ритм гидрозатвора</span><b id="pBlub">2,6 с</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CURVES ==================== -->
+<section id="curves" class="reveal">
+  <div class="secHead"><div class="kicker">Телеметрия</div><h2>96 часов брожения</h2><p>Кривые зависят от сахара, температуры и дрожжей. Тяни курсор прямо по графику — время партии перемотается.</p></div>
+  <div class="chartBox">
+    <div class="legend">
+      <span><i style="border-color:#4cc3ff"></i>CO₂-активность</span>
+      <span><i class="d1" style="border-color:#ffb02e"></i>Сахар остаточный</span>
+      <span><i style="border-color:#9fe870"></i>Спирт (1% = 25 дел.)</span>
+      <span><i class="d2" style="border-color:#f3e3c2"></i>Пена</span>
+      <span><i style="border-color:#ff7ad9"></i>Газация бутылок</span>
+    </div>
+    <svg id="chartSvg" viewBox="0 0 960 320">
+      <g id="gBands"></g><g id="gGrid"></g>
+      <path id="gArea" fill="#4cc3ff" opacity=".12"/>
+      <g id="gSeries"></g><g id="gEnds"></g>
+      <g id="gCursor">
+        <line id="curLine" x1="95" y1="40" x2="95" y2="270" stroke="#f6e7c9" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle id="curDot" cx="95" cy="150" r="5.5" fill="#4cc3ff" stroke="#0c0f14" stroke-width="2"/>
+        <rect id="curTxtBg" x="71" y="14" width="48" height="20" rx="6" fill="#f6e7c9"/>
+        <text id="curTxt" x="95" y="28" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#241304">4,0 ч</text>
+      </g>
+      <rect id="dragRect" x="60" y="40" width="840" height="230" fill="transparent"/>
+    </svg>
+    <div class="chartTip">фазы: активное → тихое → осветление → розлив и газация · клик/драг по полю = перемотка</div>
+  </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section id="process" class="reveal">
+  <div class="secHead"><div class="kicker">Маршрут</div><h2>От сухаря до бутылки</h2><p>Кликни по этапу — сцена перемотается на нужный момент, а ниже появится инструкция.</p></div>
+  <div class="pipeBox">
+    <svg id="pipeSvg" viewBox="0 0 960 200">
+      <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e07b12"/></marker></defs>
+      <path class="flow" d="M138 92 H240" marker-end="url(#arr)"/><path class="flow" d="M330 92 H432" marker-end="url(#arr)"/>
+      <path class="flow" d="M522 92 H624" marker-end="url(#arr)"/><path class="flow" d="M714 92 H816" marker-end="url(#arr)"/>
+      <g class="node" id="step0" tabindex="0" role="button" aria-label="Этап 1: заварка">
+        <circle class="ring" cx="96" cy="92" r="43"/><circle class="core" cx="96" cy="92" r="36"/>
+        <g class="ic" transform="translate(96,92)"><path d="M-15 -6 h30 v14 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 Z M-19 -6 h38 M-8 -12 q2 -4 0 -8 M2 -12 q2 -4 0 -8"/></g>
+        <text x="96" y="152" text-anchor="middle">Заварка</text><text class="num" x="66" y="62">01</text>
+      </g>
+      <g class="node" id="step1" tabindex="0" role="button" aria-label="Этап 2: процеживание">
+        <circle class="ring" cx="288" cy="92" r="43"/><circle class="core" cx="288" cy="92" r="36"/>
+        <g class="ic" transform="translate(288,92)"><path d="M-14 -14 H14 L4 2 V14 H-4 V2 Z"/><path d="M-9 -9 H9 M-6 -5 H6" stroke-dasharray="2 3"/></g>
+        <text x="288" y="152" text-anchor="middle">Процедить</text><text class="num" x="258" y="62">02</text>
+      </g>
+      <g class="node" id="step2" tabindex="0" role="button" aria-label="Этап 3: брожение">
+        <circle class="ring" cx="480" cy="92" r="43"/><circle class="core" cx="480" cy="92" r="36"/>
+        <g class="ic" transform="translate(480,92)"><path d="M-11 -8 h22 v20 a4 4 0 0 1 -4 4 h-14 a4 4 0 0 1 -4 -4 Z M-7 -8 v-5 h14 v5 M0 -13 v-4 a4 4 0 0 1 8 0 v2"/></g>
+        <text x="480" y="152" text-anchor="middle">Брожение</text><text class="num" x="450" y="62">03</text>
+      </g>
+      <g class="node" id="step3" tabindex="0" role="button" aria-label="Этап 4: розлив">
+        <circle class="ring" cx="672" cy="92" r="43"/><circle class="core" cx="672" cy="92" r="36"/>
+        <g class="ic" transform="translate(672,92)"><path d="M-16 14 V-2 a10 10 0 0 1 10 -10 H6 a10 10 0 0 1 10 10 V10 M12 8 l4 5 4 -5"/></g>
+        <text x="672" y="152" text-anchor="middle">Розлив</text><text class="num" x="642" y="62">04</text>
+      </g>
+      <g class="node" id="step4" tabindex="0" role="button" aria-label="Этап 5: газация и холод">
+        <circle class="ring" cx="864" cy="92" r="43"/><circle class="core" cx="864" cy="92" r="36"/>
+        <g class="ic" transform="translate(864,92)"><path d="M-8 -14 h16 v5 q8 4 8 12 V16 H-16 V3 q0 -8 8 -12 Z M-8 -14 v-4 h16 v4"/></g>
+        <text x="864" y="152" text-anchor="middle">Газация + холод</text><text class="num" x="834" y="62">05</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stepDetail">
+    <div><h4 id="stepTitle">Брожение под гидрозатвором</h4><p id="stepBody"></p></div>
+    <div class="stepMeta" id="stepMeta"></div>
+  </div>
+</section>
+
+<footer>
+  <div><b>Помни:</b> домашний квас содержит ≈ 0,5–3 % алкоголя · хранить в холоде 3–5 дней · давление в бутылках проверять дважды в день.</div>
+  <div><kbd>Space</kbd> — пуск / пауза времени · Квас·Лаб, 2026</div>
+</footer>
+</main>
+
+<div id="toasts"></div>
+<noscript><p style="padding:20px;color:#ffb02e">Для живой модели нужен JavaScript.</p></noscript>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const smooth=(a,b,x)=>{const s=clamp((x-a)/(b-a),0,1);return s*s*(3-2*s)};
+const fmt=(x,d=1)=>x.toFixed(d).replace(".",",");
+const START=Date.now(), START_D=new Date(START);
+const dd=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0");
+const DEF={vol:7,sugar:50,base:"bread",yeast:"dry",temp:22,t:4,spd:1,dens:65,col:"#b45a17",labels:true,ruler:true,foam:true,theme:"warm",sound:true,playing:true};
+let S={...DEF};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(RM){S.playing=false;S.dens=35}
+
+/* ---------- model ---------- */
+const LAG={dry:2,press:1.5,slurry:.7};
+const PHASES=["Активное брожение","Тихое брожение","Осветление","Розлив и газация"];
+const PH_COL=["#9fe870","#4cc3ff","#f3e3c2","#ff7ad9"];
+function model(t){
+  const tf=clamp((S.temp-12)/10,.25,1.8), lag=LAG[S.yeast];
+  const t50=26/tf+lag, k=.16*tf, sig=x=>1/(1+Math.exp(-k*(x-t50))), s0=sig(0);
+  const f=Math.max(0,(sig(Math.min(t,60))-s0)/(1-s0));
+  const tc=9/tf+lag, w=10/tf;
+  let a=t<60?Math.exp(-Math.pow((t-tc)/w,2)):0; a=Math.min(1,a*Math.min(tf,1.2));
+  const carb=clamp((t-62)/(22/tf),0,1);
+  const abv=S.sugar*f/17+.47*carb, resid=S.sugar*(1-f);
+  const foam=S.foam?Math.min(1,Math.pow(a,.7)*(S.sugar/50)*Math.pow(S.vol/7,.3)):0;
+  const clarity=smooth(30,58,t), transfer=smooth(60,68,t);
+  const jarV=S.vol*(1-transfer)+.25*transfer;
+  const phase=t<12?0:t<36?1:t<60?2:3;
+  const interval=a>.03?clamp(1.6/a,1.2,40):Infinity;
+  return{f,a,carb,abv,resid,foam,clarity,transfer,jarV,phase,interval,tf,tc};
+}
+const sweet=r=>r<10?"сухой":r<25?"полусухой":r<40?"полусладкий":"сладкий";
+const yFor=l=>682-l*(682-270)/9;
+
+/* ---------- color utils ---------- */
+function hexHsl(h){let r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let hh=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+    hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh/=6}
+  return[hh*360,s*100,l*100]}
+function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),
+  f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))),
+  to=x=>Math.round(x*255).toString(16).padStart(2,"0");
+  return"#"+to(f(0))+to(f(8))+to(f(4))}
+const shade=(c,dl)=>{const[h,s,l]=hexHsl(c);return hslHex(h,s,clamp(l+dl,4,92))};
+
+/* ---------- scene refs ---------- */
+const scene=$("scene"), alPath=$("alPath"), alLen=alPath.getTotalLength();
+const liquidGrad=document.querySelector("#liquidGrad");
+const rulerG=$("rulerG"), bubG=$("bubG"), hazG=$("hazG"), foamDotsG=$("foamDots");
+let levelLine,levelTxt;
+(function buildRuler(){
+  for(let l=1;l<=8;l++){const y=yFor(l);
+    mk("line",{x1:560,x2:572,y1:y,y2:y,stroke:"#f6e7c9","stroke-opacity":.5,"stroke-width":l%1?1:1.5},rulerG);
+    const t=mk("text",{x:556,y:y+4,"text-anchor":"end","font-family":"'JetBrains Mono',monospace","font-size":11,fill:"#cfae83"},rulerG);t.textContent=l;
+    if(l<8){const ym=yFor(l+.5);mk("line",{x1:566,x2:572,y1:ym,y2:ym,stroke:"#f6e7c9","stroke-opacity":.25},rulerG)}}
+  const u=mk("text",{x:556,y:yFor(8)-16,"text-anchor":"end","font-size":10,"font-weight":700,fill:"#9a7c58"},rulerG);u.textContent="л";
+  levelLine=mk("line",{x1:228,x2:572,y1:362,y2:362,stroke:"#ffb02e","stroke-width":1.5,"stroke-dasharray":"5 4",opacity:.55},rulerG);
+  levelTxt=mk("text",{x:578,y:356,"font-family":"'JetBrains Mono',monospace","font-size":11.5,"font-weight":700,fill:"#ffb02e"},rulerG);
+})();
+const foamDots=[],haz=[],bBubs=[[],[]];
+for(let i=0;i<5;i++)foamDots.push(mk("circle",{cx:270+i*60,cy:340,r:2+(i%3),fill:"#ffffff",opacity:.35},foamDotsG));
+for(let i=0;i<4;i++)haz.push(mk("circle",{cx:320+i*55,cy:300,r:2.2,fill:"#bfe9ff",opacity:.1},hazG));
+["bB1","bB2"].forEach((id,bi)=>{for(let i=0;i<6;i++)bBubs[bi].push({el:mk("circle",{cx:0,cy:0,r:1+Math.random()*1.4,fill:"#ffd98f",opacity:0},$(id)),x:-18+Math.random()*36,sp:.6+Math.random(),off:Math.random()*90})});
+
+/* ---------- particles ---------- */
+let parts=[];
+function spawnBubble(ly,sedTop,a){
+  const x0=240+Math.random()*320;
+  const el=mk("circle",{cx:x0,cy:sedTop-4,r:1+Math.random()*2.4,fill:"#ffd98f",opacity:.35+Math.random()*.4},bubG);
+  parts.push({el,x0,y:sedTop-4,vy:-(24+Math.random()*40)*(.4+a),w:2+Math.random()*3,f:1+Math.random()*1.5,p:Math.random()*6});
+}
+
+/* ---------- airlock ---------- */
+const AL={p:-1,timer:1.1,popAge:9,flash:0};
+const alBub=$("alBub"),alWater=$("alWater"),alPop=$("alPop"),blubTxt=$("blubTxt");
+
+/* ---------- sound ---------- */
+let AC=null,master=null;
+function ensureAudio(){if(AC||!S.sound)return;try{
+  AC=new(window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
+}catch(e){}}
+function blub(){if(!AC||!S.sound||AC.state!=="running"||document.hidden)return;
+  const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type="sine";o.frequency.setValueAtTime(300+Math.random()*60,t);
+  o.frequency.exponentialRampToValueAtTime(85,t+.13);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.015);
+  g.gain.exponentialRampToValueAtTime(.001,t+.18);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.2);
+  const nb=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=nb.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  const ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();
+  ns.buffer=nb;bp.type="bandpass";bp.frequency.value=650;bp.Q.value=2;ng.gain.value=.06;
+  ns.connect(bp);bp.connect(ng);ng.connect(master);ns.start(t+.02);}
+const unlock=()=>{ensureAudio();if(AC&&AC.state==="suspended")AC.resume()};
+addEventListener("pointerdown",unlock,{once:false});
+addEventListener("keydown",unlock,{once:false});
+
+/* ---------- theme & liquid ---------- */
+const THEMES={
+  warm:{bgIn:"#3a2110",bgOut:"#140c07",halo:"#ff9a2e",w1:"#6a4423",w2:"#38220f"},
+  cold:{bgIn:"#1c2740",bgOut:"#0b0e14",halo:"#5aa8ff",w1:"#4a3a28",w2:"#241c10"}};
+function applyTheme(){document.documentElement.dataset.theme=S.theme;const T=THEMES[S.theme];
+  $("bgS1").setAttribute("stop-color",T.bgIn);$("bgS2").setAttribute("stop-color",T.bgOut);
+  $("haloS").setAttribute("stop-color",T.halo);
+  $("haloS").nextElementSibling.setAttribute("stop-color",T.halo);
+  $("wd1").setAttribute("stop-color",T.w1);$("wd2").setAttribute("stop-color",T.w2);
+  $("swTheme").checked=S.theme==="cold";}
+function applyLiquid(){const c=S.col,l1=shade(c,16),l3=shade(c,-22);
+  $("lq1").setAttribute("stop-color",l1);$("lq2").setAttribute("stop-color",c);$("lq3").setAttribute("stop-color",l3);
+  $("wavePath").setAttribute("fill",l1);
+  const bf=shade(c,8);$("bF1").setAttribute("fill",bf);$("bF2").setAttribute("fill",bf);}
+
+/* ---------- static texts / recipe ---------- */
+function recipeNums(){
+  const vol=S.vol, sugarTot=Math.round(S.sugar*vol);
+  const baseV=S.base==="bread"?Math.round(vol*70):Math.round(vol*25);
+  const baseS=S.base==="bread"?`≈ ${Math.round(vol*70/25)} шт · из ${Math.round(vol*100)} г хлеба`:`≈ ${Math.round(vol*25/20)} ст. л. · ферментированный`;
+  const yeastV=S.yeast==="dry"?fmt(vol*.6,1)+" г":S.yeast==="press"?fmt(vol*1.8,1)+" г":Math.round(vol*15)+" мл";
+  const yeastN=S.yeast==="dry"?"Сухие хлебопекарные":S.yeast==="press"?"Прессованные хлебопекарные":"Гуща прошлой партии";
+  const yeastS=S.yeast==="dry"?"Рассыпать по поверхности при 25–28 °C, размешать через 5 минут. Первые пузыри — за 1,5–2 ч."
+    :S.yeast==="press"?"Размять чистыми руками и внести прямо из холодильника. Дают тот самый «бочковой» вкус."
+    :"1,5% объёма осадка с прошлой партии. Стартует быстрее всех — пузыри уже через 40–60 минут.";
+  const prime=Math.round(8*vol), bots=Math.ceil(vol/1.5);
+  return{vol,sugarTot,baseV,baseS,yeastV,yeastN,yeastS,prime,bots};
+}
+function updateStatic(){
+  const R=recipeNums(), mf=model(96);
+  $("rBaseL").firstChild.textContent=S.base==="bread"?"Сухари ржаные ":"Солод красный ";
+  $("rBaseV").textContent=R.baseV+" г";$("rBaseS").textContent=R.baseS;
+  $("rWaterV").textContent=fmt(S.vol,1)+" л";
+  $("rSugarV").textContent=R.sugarTot+" г";$("rSugarS").textContent="≈ "+Math.round(R.sugarTot/25)+" ст. л.";
+  $("rYeastV").textContent=R.yeastV;$("rYeastN").textContent=R.yeastN;$("rYeastS").textContent=R.yeastS;
+  $("rPrimeV").textContent=R.prime+" г";$("rPrimeS").textContent="≈ "+Math.round(R.prime/5)+" ч. л. · сиропом";
+  $("rPrimeB").textContent=R.bots+" шт";
+  $("pAbv").textContent=fmt(mf.abv,1)+" %";
+  $("pReady").textContent=dd(new Date(START+84*36e5));
+  $("c4s1").textContent=`${fmt(S.vol,1)} л · сахар ${R.sugarTot} г`;
+  $("c6s").textContent=`≈ ${Math.round(S.vol*15)} мл — на партию №2`;
+  $("botN").textContent=`ПЭТ × ${R.bots} · 1,5 л`;
+  $("tagMode").textContent=(S.base==="bread"?"хлебный":"солодовый")+" · "+(S.yeast==="dry"?"сухие":S.yeast==="press"?"пресс.":"гуща");
+  $("tagMeta").textContent=dd(START_D)+" · "+fmt(S.temp,S.temp%1?1:0)+" °C";
+  $("bD1").textContent=dd(START_D);$("bD2").textContent=dd(START_D);
+  $("propBread").setAttribute("opacity",S.base==="bread"?1:.35);
+  $("propMalt").setAttribute("opacity",S.base==="malt"?1:.35);
+  $("hazeRect").setAttribute("fill",S.base==="bread"?"#e9cf9f":"#8a5a2a");
+  const tc=S.temp<18?"#4cc3ff":S.temp<=26?"#9fe870":"#ff5d47";
+  $("sTmp").textContent=fmt(S.temp,S.temp%1?1:0)+" °C";$("sTmp").setAttribute("fill",tc);$("sTmpIco").setAttribute("fill",tc);
+  $("coG").setAttribute("display",S.labels?"inline":"none");
+  rulerG.setAttribute("display",S.ruler?"inline":"none");
+  buildChart(); renderStep(lastStep,true); updateWarn(mf);
+}
+function updateWarn(mf){
+  const box=$("warnBox"),txt=$("warnTxt");let msg=null,cls="";
+  if(S.t>=96){msg="Партия готова! Бутылки — в холодильник минимум на 6 часов, пить в течение 3–5 дней.";cls="grn"}
+  else if(S.vol>7.2){msg="Переполнение: оставь ≥ 20 % воздуха, иначе пена полезет в гидрозатвор.";cls="red"}
+  else if(S.temp>26){msg="Жарко: выше 26 °C дрожжи дают сивушные ноты. Идеал — 20–24 °C.";cls="amb"}
+  else if(S.temp<18){msg="Прохладно: брожение вялое, сроки растянутся. Подними до 20–24 °C.";cls="blu"}
+  else if(mf.abv>3.6){msg=`Крепковато: ≈ ${fmt(mf.abv,1)} % — это уже «пьяный квас», не детский напиток.`;cls="mag"}
+  box.className="warn"+(msg?" show "+cls:"");if(msg)txt.textContent=msg;
+}
+
+/* ---------- chart ---------- */
+const CH={paths:{},ends:[]};
+const CX=t=>60+t/96*840, CY=v=>270-v*230;
+(function chartSkeleton(){
+  const bands=[[0,12,"#ffb02e","активное"],[12,36,"#4cc3ff","тихое"],[36,60,"#f3e3c2","осветление"],[60,96,"#ff7ad9","бутылки"]];
+  bands.forEach(([a,b,c,n])=>{mk("rect",{x:CX(a),y:40,width:CX(b)-CX(a),height:230,fill:c,opacity:.05},$("gBands"));
+    const t=mk("text",{x:CX(a)+7,y:53,"font-size":10,"font-weight":700,fill:c,opacity:.75,"font-family":"'Manrope'"},$("gBands"));t.textContent=n;});
+  for(let h=0;h<=96;h+=12){mk("line",{x1:CX(h),x2:CX(h),y1:40,y2:270,stroke:"#6b4423","stroke-opacity":.3},$("gGrid"));
+    const t=mk("text",{x:CX(h),y:288,"text-anchor":"middle","font-family":"'JetBrains Mono',monospace","font-size":10,fill:"#9a7c58"},$("gGrid"));t.textContent=h+" ч";}
+  for(let v=0;v<=100;v+=25){mk("line",{x1:60,x2:900,y1:CY(v/100),y2:CY(v/100),stroke:"#6b4423","stroke-opacity":.3},$("gGrid"));
+    const t=mk("text",{x:52,y:CY(v/100)+4,"text-anchor":"end","font-family":"'JetBrains Mono',monospace","font-size":10,fill:"#9a7c58"},$("gGrid"));t.textContent=v+"%";}
+  const defs=[["co2","#4cc3ff",2.5,""],["sugar","#ffb02e",2.5,"7 5"],["abv","#9fe870",3,""],["foam","#f3e3c2",2,"2 5"],["carb","#ff7ad9",2.5,""]];
+  defs.forEach(([k,c,w,d])=>{CH.paths[k]=mk("path",{fill:"none",stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"},$("gSeries"))});
+  [["CO₂","#4cc3ff"],["сахар","#ffb02e"],["спирт","#9fe870"],["пена","#f3e3c2"],["газация","#ff7ad9"]].forEach(([n,c])=>{
+    CH.ends.push(mk("text",{x:906,y:200,"font-size":11,"font-weight":800,fill:c,"font-family":"'Manrope'"},$("gEnds")));
+    CH.ends[CH.ends.length-1].textContent=n;});
+})();
+function buildChart(){
+  const N=192,pts={co2:[],sugar:[],abv:[],foam:[],carb:[]};
+  for(let i=0;i<=N;i++){const t=i*96/N,m=model(t);
+    pts.co2.push(m.a);pts.sugar.push(m.resid/Math.max(S.sugar,1));pts.abv.push(clamp(m.abv*25/100,0,1));pts.foam.push(m.foam);pts.carb.push(m.carb);}
+  const d=k=>pts[k].map((v,i)=>(i?"L":"M")+CX(i*96/N).toFixed(1)+" "+CY(v).toFixed(1)).join(" ");
+  for(const k in pts)CH.paths[k].setAttribute("d",d(k));
+  $("gArea").setAttribute("d",d("co2")+" L900 270 L60 270 Z");
+  const last=[pts.co2[N],pts.sugar[N],pts.abv[N],pts.foam[N],pts.carb[N]].map(v=>CY(v));
+  const order=last.map((y,i)=>({y,i})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<order.length;i++)if(order[i].y-order[i-1].y<14)order[i].y=order[i-1].y+14;
+  order.forEach(o=>{CH.ends[o.i].setAttribute("y",clamp(o.y+4,50,278))});
+}
+let dragging=false;
+const dragRect=$("dragRect"),chartSvg=$("chartSvg");
+function scrub(e){const r=chartSvg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*960;
+  S.t=clamp((x-60)/840*96,0,96);S.playing=false;updatePlayBtn();$("timIn").value=S.t;}
+dragRect.addEventListener("pointerdown",e=>{dragging=true;dragRect.setPointerCapture(e.pointerId);scrub(e)});
+dragRect.addEventListener("pointermove",e=>{if(dragging)scrub(e)});
+dragRect.addEventListener("pointerup",()=>dragging=false);
+dragRect.addEventListener("pointercancel",()=>dragging=false);
+
+/* ---------- process steps ---------- */
+const STEP_T=[0,.8,6,62,84];
+let lastStep=-1;
+function stepCopy(i){const R=recipeNums();return[
+  ["Заварка сусла",`${S.base==="bread"?`Сухари ${R.baseV} г залить кипятком с сахаром ${Math.round(R.sugarTot*.6)} г и томить 20 минут на слабом огне`:`Солод ${R.baseV} г залить кипящим сиропом (${Math.round(R.sugarTot*.6)} г сахара) и настаивать 2 часа под крышкой`}. Остаток сахара — после брожения, по вкусу.`,["≈ 2 ч","90 → 28 °C","кастрюля 8–10 л"]],
+  ["Процеживание и перелив",`Слить через 4–6 слоёв марли, жмых отжать досуха. Перелить в банку — горловина широкая, пролезет даже половник. Долить холодной кипячёной воды до ${fmt(S.vol,1)} л и остудить до 25–28 °C.`,["20 мин","до 25–28 °C","марля × 4–6"]],
+  ["Брожение под гидрозатвором",`Внести ${R.yeastN.toLowerCase()} (${R.yeastV}), закрыть крышку с втулкой и гидрозатвор. Первые пузыри — за 1,5–2 ч; если через 2 часа тишина — дрожжи мёртвые, меняй. Активная фаза ≈ 12 ч, тихая — до 36 ч.`,["12–36 ч",fmt(S.temp,0)+" °C","тёмное место"]],
+  ["Снятие с осадка и розлив",`Слить квас шлангом, не задевая гущу. Праймер: ${R.prime} г сахара растворить в кипятке, остудить, внести и размешать. Разлить по ${R.bots} ПЭТ-бутылкам, не доливая 4–6 см, сдавить стенки и закрутить.`,["40 мин","санитария!","ПЭТ × "+R.bots]],
+  ["Газация и холод",`1–2 суток в тепле, пока бутылки станут твёрдыми (не раздутыми!). Давление проверять дважды в день. Затем минимум 6 часов в холодильнике при 2–12 °C. Хранить 3–5 дней.`,["24–48 ч + 6 ч","2–12 °C","проверка × 2/день"]]][i]}
+function renderStep(i,force){
+  if(i===lastStep&&!force)return;lastStep=i;
+  const[t,b,meta]=stepCopy(i);
+  $("stepTitle").textContent=t;$("stepBody").textContent=b;
+  $("stepMeta").innerHTML=meta.map(m=>`<span>${m}</span>`).join("");
+  for(let s=0;s<5;s++)$("step"+s).classList.toggle("active",s===i);
+}
+const activeStep=t=>t<.75?0:t<2?1:t<60?2:t<70?3:4;
+for(let i=0;i<5;i++){const g=$("step"+i),go=()=>{S.t=STEP_T[i];S.playing=false;updatePlayBtn();$("timIn").value=S.t;renderStep(i,true)};
+  g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
+
+/* ---------- UI sync ---------- */
+function syncInputs(){
+  $("volIn").value=S.vol;$("sugIn").value=S.sugar;$("tmpIn").value=S.temp;$("timIn").value=S.t;
+  $("denIn").value=S.dens;$("colIn").value=S.col;$("spdIn").value=S.spd;
+  $("volVal").textContent=fmt(S.vol,1)+" л";$("sugVal").textContent=S.sugar+" г/л";
+  $("tmpVal").textContent=fmt(S.temp,S.temp%1?1:0)+" °C";$("timVal").textContent=fmt(S.t,1)+" ч";$("denVal").textContent=S.dens;
+  document.querySelectorAll("#baseSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.base));
+  document.querySelectorAll("#yeastSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.yeast));
+  $("swLabels").checked=S.labels;$("swRuler").checked=S.ruler;$("swFoam").checked=S.foam;
+}
+function updatePlayBtn(){
+  const end=S.t>=96;
+  $("playIco").textContent=S.playing?"⏸":end?"↻":"▶";
+  $("playLbl").textContent=S.playing?"Пауза":end?"Заново":"Пуск";
+}
+function togglePlay(){if(S.t>=96&&!S.playing){S.t=0;S.playing=true}else S.playing=!S.playing;updatePlayBtn()}
+
+$("volIn").addEventListener("input",e=>{S.vol=+e.target.value;$("volVal").textContent=fmt(S.vol,1)+" л";updateStatic()});
+$("sugIn").addEventListener("input",e=>{S.sugar=+e.target.value;$("sugVal").textContent=S.sugar+" г/л";updateStatic()});
+$("tmpIn").addEventListener("input",e=>{S.temp=+e.target.value;$("tmpVal").textContent=fmt(S.temp,S.temp%1?1:0)+" °C";updateStatic()});
+$("timIn").addEventListener("input",e=>{S.t=+e.target.value;$("timVal").textContent=fmt(S.t,1)+" ч";updatePlayBtn()});
+$("denIn").addEventListener("input",e=>{S.dens=+e.target.value;$("denVal").textContent=S.dens});
+$("spdIn").addEventListener("change",e=>S.spd=+e.target.value);
+$("colIn").addEventListener("input",e=>{S.col=e.target.value;applyLiquid()});
+$("playBtn").addEventListener("click",togglePlay);
+document.querySelectorAll("#baseSeg button").forEach(b=>b.addEventListener("click",()=>{S.base=b.dataset.v;syncInputs();updateStatic()}));
+document.querySelectorAll("#yeastSeg button").forEach(b=>b.addEventListener("click",()=>{S.yeast=b.dataset.v;syncInputs();updateStatic()}));
+$("swLabels").addEventListener("change",e=>{S.labels=e.target.checked;updateStatic()});
+$("swRuler").addEventListener("change",e=>{S.ruler=e.target.checked;updateStatic()});
+$("swFoam").addEventListener("change",e=>{S.foam=e.target.checked;updateStatic()});
+$("swTheme").addEventListener("change",e=>{S.theme=e.target.checked?"cold":"warm";applyTheme()});
+$("sndBtn").addEventListener("click",()=>{S.sound=!S.sound;$("sndBtn").classList.toggle("muted",!S.sound);
+  $("sndBtn").setAttribute("aria-pressed",S.sound);if(S.sound){ensureAudio();if(AC)AC.resume()}toast(S.sound?"Звук включён — слушай бульк":"Звук выключен","inf")});
+$("resetBtn").addEventListener("click",()=>{S={...DEF};if(RM){S.playing=false;S.dens=35}
+  syncInputs();applyTheme();applyLiquid();updateStatic();updatePlayBtn();toast("Партия сброшена к классике","ok")});
+$("randBtn").addEventListener("click",()=>{
+  S.vol=Math.round((4+Math.random()*3.4)*10)/10;S.sugar=Math.round(30+Math.random()*40);
+  S.temp=Math.round((18+Math.random()*8)*2)/2;S.base=Math.random()<.5?"bread":"malt";
+  S.yeast=["dry","press","slurry"][Math.floor(Math.random()*3)];S.dens=Math.round(40+Math.random()*50);
+  S.col=hslHex(20+Math.random()*22,62+Math.random()*16,36+Math.random()*10);
+  syncInputs();applyLiquid();updateStatic();toast("Партия перемешана 🎲","ok")});
+addEventListener("keydown",e=>{
+  if(e.code==="Space"&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&!e.target.closest(".node")){e.preventDefault();togglePlay()}});
+
+/* ---------- toasts ---------- */
+function toast(msg,cls="ok"){const box=$("toasts");
+  while(box.children.length>=3)box.firstChild.remove();
+  const t=document.createElement("div");t.className="toast "+cls;t.innerHTML="<i></i><span></span>";
+  t.lastChild.textContent=msg;box.appendChild(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),320)},3200);}
+
+/* ---------- export ---------- */
+function serialize(){
+  const c=scene.cloneNode(true);
+  c.setAttribute("xmlns",NS);c.setAttribute("width","1000");c.setAttribute("height","800");
+  return'<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c);
+}
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("svgBtn").addEventListener("click",()=>{dl(new Blob([serialize()],{type:"image/svg+xml"}),"kvas-banka-9l.svg");toast("SVG сохранён — в текущем состоянии сцены","ok")});
+$("pngBtn").addEventListener("click",()=>{
+  const img=new Image();
+  img.onload=()=>{try{const cv=document.createElement("canvas");cv.width=2000;cv.height=1600;
+    cv.getContext("2d").drawImage(img,0,0,2000,1600);
+    cv.toBlob(b=>{if(b){dl(b,"kvas-banka-9l.png");toast("PNG 2000×1600 сохранён","ok")}else toast("Не удалось собрать PNG","err")},"image/png");
+  }catch(e){toast("PNG недоступен в этом браузере","err")}};
+  img.onerror=()=>toast("Ошибка растеризации SVG","err");
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(serialize());});
+$("copyBtn").addEventListener("click",async()=>{const s=serialize();
+  try{await navigator.clipboard.writeText(s);toast("SVG скопирован в буфер","ok")}
+  catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("SVG скопирован в буфер","ok")}catch(_){toast("Буфер недоступен — используй SVG ↓","err")}ta.remove();}});
+
+/* ---------- reveals & nav ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const navLinks=[...document.querySelectorAll("#nav a")];
+const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){
+  navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}}),{rootMargin:"-35% 0px -55% 0px"});
+["stage","recipe","curves","process"].forEach(id=>secIO.observe($(id)));
+
+/* ---------- main loop ---------- */
+let prev=0,acc=0,time=0,overflowToasted=false,lastPhase=-1;
+function frame(ts){
+  const dt=Math.min(.05,(ts-prev)/1000||.016);prev=ts;time+=dt;
+  if(S.playing){S.t+=S.spd*dt;if(S.t>=96){S.t=96;S.playing=false;updatePlayBtn();toast("Партия готова — квас едет в холодильник! 🍺","ok")}}
+  const m=model(S.t);
+  const ly=yFor(m.jarV), sedH=6+16*m.f, sedTop=682-sedH, foamH=46*m.foam, ft=ly-foamH;
+
+  /* liquid */
+  const lr=$("liquidRect");lr.setAttribute("y",ly);lr.setAttribute("height",682-ly);
+  liquidGrad.setAttribute("y1",ly);
+  const hz=$("hazeRect");hz.setAttribute("y",ly);hz.setAttribute("height",682-ly);
+  hz.setAttribute("opacity",(.28*(1-m.clarity)+.04).toFixed(3));
+  $("sedPath").setAttribute("d",`M228 682 V${sedTop} Q400 ${sedTop-6} 572 ${sedTop} V682 Z`);
+  const amp=1.2+2.6*m.a,w1=Math.sin(time*1.4)*amp;
+  $("wavePath").setAttribute("d",`M228 ${ly} Q314 ${ly+w1} 400 ${ly} T572 ${ly} L572 ${ly+8} L228 ${ly+8} Z`);
+
+  /* foam */
+  const fp=$("foamPath");
+  if(foamH>1){let d=`M228 ${ft+8}`;for(let i=0;i<6;i++){const x0=228+i*57.3,b=4+3*Math.sin(time*.8+i*1.7);
+      d+=` Q${x0+28.6} ${ft-b} ${x0+57.3} ${ft+8}`}
+    d+=` L572 ${ly+4} L228 ${ly+4} Z`;fp.setAttribute("d",d);fp.setAttribute("opacity",.96);
+    foamDots.forEach((c,i)=>{c.setAttribute("cy",ft+12+(i%2)*7);c.setAttribute("opacity",.35)});
+  }else{fp.setAttribute("opacity",0);foamDots.forEach(c=>c.setAttribute("opacity",0))}
+  const over=ft<256&&foamH>1;
+  $("lidWarn").setAttribute("opacity",over?(.22+.13*Math.sin(time*5)).toFixed(2):0);
+  if(over&&!overflowToasted){overflowToasted=true;toast("Пена добралась до крышки — уменьши объём!","err")}
+  if(!over)overflowToasted=false;
+
+  /* ruler & level */
+  levelLine.setAttribute("y1",ly);levelLine.setAttribute("y2",ly);
+  levelTxt.setAttribute("y",ly-6);levelTxt.textContent=fmt(m.jarV,1)+" л";
+
+  /* rusks */
+  const ruskVis=S.base==="bread"&&S.t<10&&m.transfer<.1;
+  $("ruskG").setAttribute("opacity",ruskVis?clamp((10-S.t)/2,0,1):0);
+  if(ruskVis)["r1","r2","r3"].forEach((id,i)=>{const x=300+i*80,rot=Math.sin(time*.5+i*2)*8;
+    $(id).setAttribute("transform",`translate(${x},${ly+12+i*3}) rotate(${rot})`)});
+
+  /* bubbles */
+  const target=Math.min(90,Math.round(S.dens*.9*m.a*(m.transfer<.5?1:.15)));
+  while(parts.length<target)spawnBubble(ly,sedTop,m.a);
+  for(let i=parts.length-1;i>=0;i--){const b=parts[i];
+    b.y+=b.vy*dt*(.5+m.a*1.2);
+    if(b.y<ly+6||parts.length>target+12){b.el.remove();parts.splice(i,1);continue}
+    b.el.setAttribute("cy",b.y);b.el.setAttribute("cx",b.x0+Math.sin(time*b.f+b.p)*b.w);}
+
+  /* headspace haze */
+  const span=ly-246;
+  haz.forEach((c,i)=>{if(span>25&&m.a>.05){c.setAttribute("opacity",.08+.05*Math.sin(time+i));
+    c.setAttribute("cy",ly-14-((time*6+i*37)%span))}else c.setAttribute("opacity",0)});
+
+  /* airlock */
+  if(AL.p<0){AL.timer-=dt;
+    if(AL.timer<=0&&m.a>.03){AL.p=0}
+    else if(AL.timer<=0)AL.timer=2;
+    alWater.setAttribute("d","M444 157 L444 176 A22 22 0 0 0 488 176 L488 157");
+    alBub.setAttribute("opacity",0);
+  }else{
+    AL.p+=dt/1.15;
+    if(AL.p>=1){AL.p=-1;AL.popAge=0;AL.flash=1;blub();
+      AL.timer=(isFinite(m.interval)?m.interval:3)*(.8+Math.random()*.4);}
+    else{const pt=alPath.getPointAtLength(AL.p*alLen),e=Math.sin(Math.PI*AL.p);
+      alBub.setAttribute("cx",pt.x);alBub.setAttribute("cy",pt.y);alBub.setAttribute("opacity",.85);
+      alWater.setAttribute("d",`M444 ${157+15*e} L444 176 A22 22 0 0 0 488 176 L488 ${157-15*e}`);}}
+  if(AL.popAge<.45){AL.popAge+=dt;const a=AL.popAge/.45;
+    alPop.setAttribute("r",6+22*a);alPop.setAttribute("opacity",.55*(1-a));}
+  else alPop.setAttribute("opacity",0);
+  AL.flash=Math.max(0,AL.flash-dt*2.2);blubTxt.setAttribute("opacity",AL.flash.toFixed(2));
+
+  /* bottles */
+  const fill=m.transfer*.92, bulge=1+.05*m.carb;
+  [["b1t","bF1","bW1",700],["b2t","bF2","bW2",768]].forEach(([tg,fid,wid,x],bi)=>{
+    $(tg).setAttribute("transform",`translate(${x},690) scale(${bulge.toFixed(3)},1)`);
+    const fh=96*fill;const fr=$(fid);fr.setAttribute("y",-4-fh);fr.setAttribute("height",fh+4);
+    $(wid).setAttribute("opacity",m.carb>.92?(.6+.4*Math.sin(time*3+bi)).toFixed(2):0);
+    bBubs[bi].forEach(b=>{if(fh>14&&m.carb>.02&&m.carb<.98){
+      b.el.setAttribute("opacity",.5);b.el.setAttribute("cx",b.x+Math.sin(time*2+b.off)*2);
+      b.el.setAttribute("cy",-6-((time*12*b.sp+b.off)%(fh-10)));}
+      else b.el.setAttribute("opacity",0)});});
+
+  /* dynamic callout leaders */
+  $("c4l").setAttribute("points",`230,${ly+26} 204,403 238,403`);
+  $("c4d").setAttribute("cy",ly+26);
+  const fy=foamH>1?ft+10:ly-6;
+  $("c5l").setAttribute("points",`566,${fy} 588,323 612,323`);$("c5d").setAttribute("cy",fy);
+
+  /* chart cursor */
+  const cx=CX(S.t);
+  $("curLine").setAttribute("x1",cx);$("curLine").setAttribute("x2",cx);
+  $("curDot").setAttribute("cx",cx);$("curDot").setAttribute("cy",CY(m.a));
+  const tx=clamp(cx,86,874);
+  $("curTxt").setAttribute("x",tx);$("curTxtBg").setAttribute("x",tx-24);
+  $("curTxt").textContent=fmt(S.t,1)+" ч";
+
+  /* throttled text */
+  acc+=dt;
+  if(acc>.25){acc=0;
+    $("heroT").textContent=fmt(S.t,1)+" ч";$("heroA").textContent=fmt(m.abv,1)+" %";$("heroS").textContent=sweet(m.resid);
+    $("sTime").textContent="t = "+fmt(S.t,1)+" ч";$("sPhase").textContent=PHASES[m.phase];
+    $("sCo2").textContent=isFinite(m.interval)?("бульк / "+fmt(m.interval,1)+" с"):"затишье";
+    $("timVal").textContent=fmt(S.t,1)+" ч";if(!dragging)$("timIn").value=S.t;
+    $("pSweet").textContent=sweet(m.resid)+" · "+Math.round(m.resid)+" г/л";
+    $("pBlub").textContent=isFinite(m.interval)?fmt(m.interval,1)+" с":"—";
+    $("c4s2").textContent="запас воздуха "+fmt(9-m.jarV,1)+" л";
+    $("c5s").textContent=m.foam>.02?("сейчас "+Math.round(m.foam*100)+"% · пик ≈ "+Math.round(m.tc)+" ч"):(S.foam?"пена осела":"пена выключена");
+    if(m.phase!==lastPhase){lastPhase=m.phase;$("statusTxt").textContent=PHASES[m.phase];
+      $("statusDot").style.background=PH_COL[m.phase];$("statusDot").style.boxShadow="0 0 10px "+PH_COL[m.phase];}
+    renderStep(activeStep(S.t));updateWarn(model(96));updatePlayBtn();}
+  requestAnimationFrame(frame);
+}
+
+/* ---------- init ---------- */
+syncInputs();applyTheme();applyLiquid();updateStatic();updatePlayBtn();
+requestAnimationFrame(ts=>{prev=ts;requestAnimationFrame(frame)});
+</script>
+</body>
+</html>
