@@ -776,7 +776,7 @@ function updateStatic(){
   $("sTmp").textContent=fmt(S.temp,S.temp%1?1:0)+" °C";$("sTmp").setAttribute("fill",tc);$("sTmpIco").setAttribute("fill",tc);
   $("coG").setAttribute("display",S.labels?"inline":"none");
   rulerG.setAttribute("display",S.ruler?"inline":"none");
-  buildChart(); renderStep(lastStep,true); updateWarn(mf);
+  buildChart(); renderStep(lastStep<0?activeStep(S.t):lastStep,true); updateWarn(mf);
 }
 function updateWarn(mf){
   const box=$("warnBox"),txt=$("warnTxt");let msg=null,cls="";
